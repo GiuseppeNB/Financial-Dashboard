@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Minha Vida Financeira</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+    <!-- Biblioteca para os gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <!-- =========================
+         CABEÇALHO
+    ========================== -->
+
+    <header class="header">
+
+        <div class="header-content">
+
+            <div>
+                <h1>Minha Vida Financeira</h1>
+
+                <p>
+                    Controle seus ganhos, gastos e investimentos
+                </p>
+            </div>
+
+            <div class="month-selector">
+
+                <button id="previousMonth">
+                    ‹
+                </button>
+
+                <span id="currentMonth">
+                    Agosto 2026
+                </span>
+
+                <button id="nextMonth">
+                    ›
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+
+        <!-- =========================
+             RESUMO
+        ========================== -->
+
+        <section class="summary-grid">
+
+            <div class="summary-card income-card">
+
+                <span class="summary-label">
+                    Ganhos
+                </span>
+
+                <strong id="totalIncome">
+                    R$ 0,00
+                </strong>
+
+            </div>
+
+
+            <div class="summary-card expense-card">
+
+                <span class="summary-label">
+                    Gastos
+                </span>
+
+                <strong id="totalExpenses">
+                    R$ 0,00
+                </strong>
+
+            </div>
+
+
+            <div class="summary-card balance-card">
+
+                <span class="summary-label">
+                    Saldo
+                </span>
+
+                <strong id="totalBalance">
+                    R$ 0,00
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             GANHOS E GASTOS
+        ========================== -->
+
+        <section class="finance-grid">
+
+
+            <!-- GANHOS -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <span class="panel-icon income-icon">
+                            +
+                        </span>
+
+                        <div>
+                            <h2>Ganhos</h2>
+
+                            <p>
+                                Registre todo dinheiro recebido.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <form id="incomeForm">
+
+                    <div class="form-group">
+
+                        <label>
+                            Categoria
+                        </label>
+
+                        <select id="incomeCategory">
+
+                            <option value="Salário">
+                                Salário
+                            </option>
+
+                            <option value="Freelance">
+                                Freelance
+                            </option>
+
+                            <option value="Comissão">
+                                Comissão
+                            </option>
+
+                            <option value="Investimentos">
+                                Investimentos
+                            </option>
+
+                            <option value="Outros">
+                                Outros
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Descrição
+                        </label>
+
+                        <input
+                            type="text"
+                            id="incomeDescription"
+                            placeholder="Ex: Salário mensal"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Valor
+                        </label>
+
+                        <input
+                            type="number"
+                            id="incomeAmount"
+                            step="0.01"
+                            min="0"
+                            placeholder="0,00"
+                        >
+
+                    </div>
+
+
+                    <button
+                        class="btn btn-income"
+                        type="submit"
+                    >
+                        Adicionar ganho
+                    </button>
+
+                </form>
+
+
+                <div class="transactions">
+
+                    <h3>
+                        Lançamentos
+                    </h3>
+
+                    <div id="incomeList"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- GASTOS -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <span class="panel-icon expense-icon">
+                            −
+                        </span>
+
+                        <div>
+                            <h2>Gastos</h2>
+
+                            <p>
+                                Registre tudo que você gastar.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <form id="expenseForm">
+
+                    <div class="form-group">
+
+                        <label>
+                            Categoria
+                        </label>
+
+                        <select id="expenseCategory">
+
+                            <option value="Moradia">
+                                Moradia
+                            </option>
+
+                            <option value="Alimentação">
+                                Alimentação
+                            </option>
+
+                            <option value="Transporte">
+                                Transporte
+                            </option>
+
+                            <option value="Saúde">
+                                Saúde
+                            </option>
+
+                            <option value="Lazer">
+                                Lazer
+                            </option>
+
+                            <option value="Educação">
+                                Educação
+                            </option>
+
+                            <option value="Compras">
+                                Compras
+                            </option>
+
+                            <option value="Contas">
+                                Contas
+                            </option>
+
+                            <option value="Outros">
+                                Outros
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Descrição
+                        </label>
+
+                        <input
+                            type="text"
+                            id="expenseDescription"
+                            placeholder="Ex: Supermercado"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Valor
+                        </label>
+
+                        <input
+                            type="number"
+                            id="expenseAmount"
+                            step="0.01"
+                            min="0"
+                            placeholder="0,00"
+                        >
+
+                    </div>
+
+
+                    <button
+                        class="btn btn-expense"
+                        type="submit"
+                    >
+                        Adicionar gasto
+                    </button>
+
+                </form>
+
+
+                <div class="transactions">
+
+                    <h3>
+                        Lançamentos
+                    </h3>
+
+                    <div id="expenseList"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             GRÁFICOS
+        ========================== -->
+
+        <section class="charts-grid">
+
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>
+                            Evolução financeira
+                        </h2>
+
+                        <p>
+                            Comparação entre ganhos e gastos.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="chart-container">
+
+                    <canvas id="monthlyChart"></canvas>
+
+                </div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>
+                            Gastos por categoria
+                        </h2>
+
+                        <p>
+                            Veja onde seu dinheiro está indo.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="chart-container">
+
+                    <canvas id="expenseChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             INVESTIMENTOS
+        ========================== -->
+
+        <section class="investment-section">
+
+            <div class="investment-header">
+
+                <div>
+
+                    <span class="investment-badge">
+                        INVESTIMENTOS
+                    </span>
+
+                    <h2>
+                        Meu patrimônio e investimentos
+                    </h2>
+
+                    <p>
+                        Acompanhe quanto você investiu
+                        e quanto seus investimentos geraram.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CARDS DE INVESTIMENTO -->
+
+            <div class="investment-summary">
+
+                <div class="investment-card">
+
+                    <span>
+                        Total investido
+                    </span>
+
+                    <strong id="totalInvested">
+                        R$ 0,00
+                    </strong>
+
+                </div>
+
+
+                <div class="investment-card">
+
+                    <span>
+                        Rendimentos
+                    </span>
+
+                    <strong
+                        id="totalInvestmentProfit"
+                        class="green"
+                    >
+                        R$ 0,00
+                    </strong>
+
+                </div>
+
+
+                <div class="investment-card">
+
+                    <span>
+                        Patrimônio
+                    </span>
+
+                    <strong id="totalPatrimony">
+                        R$ 0,00
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- FORMULÁRIO -->
+
+            <div class="investment-content">
+
+
+                <div class="panel">
+
+                    <h3>
+                        Adicionar investimento
+                    </h3>
+
+                    <p class="form-description">
+                        Registre seus aportes e rendimentos.
+                    </p>
+
+
+                    <form id="investmentForm">
+
+                        <div class="form-group">
+
+                            <label>
+                                Nome do investimento
+                            </label>
+
+                            <input
+                                type="text"
+                                id="investmentName"
+                                placeholder="Ex: Tesouro Direto"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Quanto você investiu?
+                            </label>
+
+                            <input
+                                type="number"
+                                id="investmentAmount"
+                                step="0.01"
+                                min="0"
+                                placeholder="0,00"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Quanto gerou?
+                            </label>
+
+                            <input
+                                type="number"
+                                id="investmentProfit"
+                                step="0.01"
+                                placeholder="0,00"
+                            >
+
+                        </div>
+
+
+                        <button
+                            class="btn btn-investment"
+                            type="submit"
+                        >
+                            Adicionar investimento
+                        </button>
+
+                    </form>
+
+
+                    <div class="investment-list">
+
+                        <h3>
+                            Meus investimentos
+                        </h3>
+
+                        <div id="investmentList"></div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- IA -->
+
+                <div class="panel ai-panel">
+
+                    <div class="ai-title">
+
+                        <span class="ai-icon">
+                            ✦
+                        </span>
+
+                        <div>
+
+                            <h3>
+                                Assistente de investimentos
+                            </h3>
+
+                            <p>
+                                Análise educacional baseada no
+                                seu perfil.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Quanto deseja investir?
+                        </label>
+
+                        <input
+                            type="number"
+                            id="aiAmount"
+                            placeholder="Ex: 5000"
+                            step="0.01"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Perfil de risco
+                        </label>
+
+                        <select id="aiRisk">
+
+                            <option value="conservador">
+                                Conservador
+                            </option>
+
+                            <option value="moderado">
+                                Moderado
+                            </option>
+
+                            <option value="arrojado">
+                                Arrojado
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Prazo
+                        </label>
+
+                        <select id="aiHorizon">
+
+                            <option value="curto prazo">
+                                Curto prazo
+                            </option>
+
+                            <option value="médio prazo">
+                                Médio prazo
+                            </option>
+
+                            <option value="longo prazo">
+                                Longo prazo
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <button
+                        class="btn btn-ai"
+                        id="analyzeInvestment"
+                    >
+                        ✦ Analisar com IA
+                    </button>
+
+
+                    <div
+                        id="aiResult"
+                        class="ai-result"
+                    >
+
+                        <div class="ai-placeholder">
+
+                            <span>✦</span>
+
+                            <p>
+                                Informe o valor, o perfil de
+                                risco e o prazo para receber
+                                uma análise.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <small class="disclaimer">
+
+                        A análise é educacional e não constitui
+                        recomendação financeira personalizada.
+                        Sempre avalie riscos e informações
+                        atualizadas antes de investir.
+
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             COMPARAÇÃO MENSAL
+        ========================== -->
+
+        <section class="panel comparison-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>
+                        Comparação dos meses
+                    </h2>
+
+                    <p>
+                        Acompanhe sua evolução financeira.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="chart-container large">
+
+                <canvas id="comparisonChart"></canvas>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            Minha Vida Financeira © 2026
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="Script/storage.js"></script>
+
+    <script src="Script/charts.js"></script>
+
+    <script src="Script/investment-ai.js"></script>
+
+    <script src="Script/app.js"></script>
+
+</body>
+
+</html>
+
+<!--Versão 2: Login + Banco de dados (Supabase/PostgreSQL) + Dados sincronizados
+    Versão 3: IA real + Análise Financeira + Perfil de Risco + Objetivos + Análises dos Investimentos 
+    + Relatórios
+    Versão 4: Colocar na área de "Meu patrimônio e investimentos" uma área para dívidas e alterar o 
+    "patrimônio" para "patrimônio líquido", contando com os investimentos e, se o usuário tiver, dívidas
+-->
