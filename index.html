@@ -23,6 +23,22 @@
 
 <body>
 
+    <!-- Autenticação desativada: o dashboard continua usando localStorage.
+    <section id="authPanel" class="auth-panel panel" aria-labelledby="authTitle" hidden>
+        <h1 id="authTitle">Minha Vida Financeira</h1>
+        <p>Acesse seus dados financeiros com segurança.</p>
+        <form id="authForm">
+            <label for="authEmail">E-mail</label>
+            <input id="authEmail" type="email" autocomplete="email" maxlength="254" required>
+            <label for="authPassword">Senha</label>
+            <input id="authPassword" type="password" autocomplete="current-password" minlength="12" maxlength="128" required>
+            <p id="authError" role="alert" aria-live="polite"></p>
+            <button class="btn btn-investment" type="submit">Entrar</button>
+        </form>
+        <button id="showRegister" class="auth-link" type="button">Criar conta</button>
+    </section>
+    -->
+
     <!-- =========================
          CABEÇALHO
     ========================== -->
@@ -766,13 +782,10 @@
 
     <!-- JAVASCRIPT -->
 
-    <script src="Script/storage.js"></script>
-
-    <script src="Script/charts.js"></script>
-
-    <script src="Script/investment-ai.js"></script>
-
-    <script src="Script/app.js"></script>
+    <script src="Script/storage.js" defer></script>
+    <script src="Script/charts.js" defer></script>
+    <script src="Script/investment-ai.js" defer></script>
+    <script src="Script/app.js" defer></script>
 
 </body>
 

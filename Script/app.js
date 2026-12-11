@@ -294,14 +294,7 @@ function createTransactionHTML(
 
                 </span>
 
-                <button
-                    class="delete-button"
-                    onclick="
-                        deleteTransaction(
-                            '${transaction.id}'
-                        )
-                    "
-                >
+                <button class="delete-button" data-delete-transaction="${escapeHTML(transaction.id)}" aria-label="Excluir lançamento">
                     ×
                 </button>
 
@@ -327,9 +320,7 @@ function deleteTransaction(id) {
         );
 
 
-    saveTransactions(
-        transactions
-    );
+    saveTransactions(transactions);
 
 
     updateAll();
@@ -399,9 +390,7 @@ incomeForm.addEventListener(
         });
 
 
-        saveTransactions(
-            transactions
-        );
+        saveTransactions(transactions);
 
 
         incomeForm.reset();
@@ -475,9 +464,7 @@ expenseForm.addEventListener(
         });
 
 
-        saveTransactions(
-            transactions
-        );
+        saveTransactions(transactions);
 
 
         expenseForm.reset();
@@ -554,9 +541,7 @@ investmentForm.addEventListener(
         });
 
 
-        saveInvestments(
-            investments
-        );
+        saveInvestments(investments);
 
 
         investmentForm.reset();
@@ -664,14 +649,7 @@ function updateInvestments() {
                             )}
                         </span>
 
-                        <button
-                            class="delete-button"
-                            onclick="
-                                deleteInvestment(
-                                    '${investment.id}'
-                                )
-                            "
-                        >
+                        <button class="delete-button" data-delete-investment="${escapeHTML(investment.id)}" aria-label="Excluir investimento">
                             ×
                         </button>
 
@@ -696,9 +674,7 @@ function deleteInvestment(id) {
         );
 
 
-    saveInvestments(
-        investments
-    );
+    saveInvestments(investments);
 
 
     updateInvestments();
@@ -1005,5 +981,12 @@ function updateAll() {
 /* =========================
    INICIALIZAÇÃO
 ========================= */
+
+document.addEventListener("click", event => {
+    const transactionButton = event.target.closest("[data-delete-transaction]");
+    const investmentButton = event.target.closest("[data-delete-investment]");
+    if (transactionButton) deleteTransaction(transactionButton.dataset.deleteTransaction);
+    if (investmentButton) deleteInvestment(investmentButton.dataset.deleteInvestment);
+});
 
 updateAll();

@@ -1,3 +1,4 @@
+/// Função para analisar o investimento localmente com base no valor, risco e horizonte fornecidos.
 function analyzeInvestmentLocally(
     amount,
     risk,

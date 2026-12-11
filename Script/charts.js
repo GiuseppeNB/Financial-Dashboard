@@ -3,6 +3,7 @@ let expenseChart = null;
 let comparisonChart = null;
 
 
+/// Função para criar o gráfico mensal de ganhos e gastos, destruindo o gráfico anterior se existir.
 function createMonthlyChart(data) {
 
     const canvas =
@@ -112,6 +113,7 @@ function createMonthlyChart(data) {
 }
 
 
+/// Função para criar o gráfico de despesas por categoria, destruindo o gráfico anterior se existir.
 function createExpenseChart(data) {
 
     const canvas =
@@ -191,6 +193,7 @@ function createExpenseChart(data) {
 }
 
 
+/// Função para criar o gráfico de comparação de ganhos e gastos ao longo do tempo, destruindo o gráfico anterior se existir.
 function createComparisonChart(data) {
 
     const canvas =
