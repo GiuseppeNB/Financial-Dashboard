@@ -2,6 +2,8 @@
 
 O dashboard funciona como antes: a interface grava lançamentos e investimentos no `localStorage` do navegador, sem exigir autenticação. O back-end Python está disponível separadamente como base opcional para uma futura integração; a interface atual não chama a API nem sincroniza os dados com o SQLite.
 
+🔗 **Acesse o projeto online:** [Clique aqui para visualizar]([https://github.io](https://giuseppenb.github.io/Financial-Dashboard/))
+
 ## Executar localmente
 
 Para executar a interface local com o servidor Python (requer Python 3.10 ou superior):
